@@ -1,7 +1,9 @@
 import {Given, When, Then} from 'cypress-cucumber-preprocessor/steps'
 import login_objects from '../Page_Objects/LoginObjects'
 
-
+beforeEach(() => {
+    cy.intercept('POST', '**/login').as('loginRequestAPI');
+})
 
 Given(`I am on the login page`, () => {
     // [Given] Sets up the initial state of the system.
@@ -14,6 +16,10 @@ When(`I enter valid credentials`, () => {
     cy.get(login_objects.email_input).type(login_objects.login_email);
     cy.get(login_objects.password_input).should('be.visible').and('have.attr', 'type', 'password').type(login_objects.login_password);
     cy.get(login_objects.login_btn).click();
+    // Wait for the login request to complete
+    cy.wait('@loginRequestAPI').then((interception)=>{
+        expect(interception.response.statusCode).to.eq(302)
+    })
 });
 
 Then(`I should be Logged In`, () => {
