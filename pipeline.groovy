@@ -37,8 +37,11 @@ pipeline {
         stage ('Create Reports Directories') {
             steps {
                 bat '''
-                if not exist "cypress\\reports\\.json" mkdir "cypress\\reports\\.json"
+                if not exist "cypress\\reports\\json" mkdir "cypress\\reports\\json"
                 if not exist "cypress\\reports\\html_reports" mkdir "cypress\\reports\\html_reports"
+                if exist "cypress\\reports\\json\\*.json" del /q "cypress\\reports\\json\\*.json"
+                if exist "cypress\\reports\\merged.json" del /q "cypress\\reports\\merged.json"
+                if exist "cypress\\reports\\html_reports\\report.html" del /q "cypress\\reports\\html_reports\\report.html"
                 '''
             }
         }
@@ -48,6 +51,14 @@ pipeline {
                 echo 'Running Cypress tests in headless mode'
                 bat 'npx cypress run --headless --browser electron'
             }
+        }
+    }
+
+    post {
+        always {
+            bat 'npx mochawesome-merge "cypress/reports/json/*.json" > "cypress\\reports\\merged.json"'
+            bat 'npx marge "cypress\\reports\\merged.json" --reportDir "cypress\\reports\\html_reports" --reportFilename report --inline'
+            archiveArtifacts artifacts: 'cypress/reports/html_reports/*.html', fingerprint: true
         }
     }
 }

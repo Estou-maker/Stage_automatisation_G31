@@ -11,6 +11,13 @@ module.exports = defineConfig({
   expose: {
     tags: process.env.TAGS || "",
   },
+  reporter: "mochawesome",
+  reporterOptions: {
+    reportDir: "cypress/reports/json",
+    overwrite: false,
+    html: false,
+    json: true,
+  },
   e2e: {
     async setupNodeEvents(on, config) {
       await addCucumberPreprocessorPlugin(on, config);
