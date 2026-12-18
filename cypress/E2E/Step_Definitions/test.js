@@ -1,4 +1,4 @@
-import {Given, When, Then} from 'cypress-cucumber-preprocessor/steps'
+import { Given, When, Then } from '@badeball/cypress-cucumber-preprocessor';
 import vs_objects from '../Page_Objects/vsObjects'
 
 Given(`I navigate to x`, () => {

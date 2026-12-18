@@ -46,7 +46,7 @@ pipeline {
         stage('Run Cypress Tests') {
             steps {
                 echo 'Running Cypress tests in headless mode'
-                bat 'npx cypress run --headless --browser chrome'
+                bat 'npx cypress run --headless --browser electron'
             }
         }
     }

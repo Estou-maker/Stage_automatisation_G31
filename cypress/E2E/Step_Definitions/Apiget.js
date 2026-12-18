@@ -1,4 +1,4 @@
-import { Given, When, Then } from 'cypress-cucumber-preprocessor/steps';
+import { Given, When, Then } from '@badeball/cypress-cucumber-preprocessor';
 
 Given(`I send a GET request to the API endpoint`, () => {
     // [Given] Sets up the initial state of the system.

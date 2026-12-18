@@ -1,4 +1,4 @@
-import { Given, When, Then } from 'cypress-cucumber-preprocessor/steps';
+import { Given, When, Then } from '@badeball/cypress-cucumber-preprocessor';
 import end2end_objects from '../Page_Objects/End2end';
 import login_objects from '../Page_Objects/LoginObjects';
 
