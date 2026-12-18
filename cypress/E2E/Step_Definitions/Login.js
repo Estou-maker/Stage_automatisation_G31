@@ -3,6 +3,7 @@ import login_objects from '../Page_Objects/LoginObjects'
 
 beforeEach(() => {
     cy.intercept('POST', '**/login').as('loginRequestAPI');
+    
 })
 
 Given(`I am on the login page`, () => {

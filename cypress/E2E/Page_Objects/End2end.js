@@ -1,0 +1,28 @@
+const end2end_objects = {
+    home_url: 'https://demowebshop.tricentis.com',
+    books_category: '.block-category-navigation a[href="/books"]',
+    product_cards: '.product-item',
+    add_to_cart_button: '.product-box-add-to-cart-button',
+    product_name: '.product-title a',
+    shopping_cart_link: '.header-links-wrapper a[href="/cart"]:visible',
+    terms_of_service: '#termsofservice',
+    checkout_button: '#checkout',
+    billing_address_select: '#billing-address-select',
+    shipping_address_select: '#shipping-address-select',
+    new_address_option: 'New Address',
+    billing_address_prefix: '#BillingNewAddress_',
+    shipping_address_prefix: '#ShippingNewAddress_',
+    billing_continue_button: '#billing-buttons-container .new-address-next-step-button',
+    shipping_continue_button: '#shipping-buttons-container .new-address-next-step-button',
+    shipping_method_option: 'input[name="shippingoption"]',
+    shipping_method_continue_button: '#shipping-method-buttons-container .button-1',
+    cash_on_delivery_option: 'input[name="paymentmethod"][value="Payments.CashOnDelivery"]',
+    payment_method_continue_button: '#payment-method-buttons-container .button-1',
+    payment_information_continue_button: '#payment-info-buttons-container .button-1',
+    confirm_order_button: '#confirm-order-buttons-container .button-1',
+    order_confirmation: '.order-completed',
+    order_history_link: 'a[href="/customer/orders"]',
+    order_history: '.order-list',
+};
+
+export default end2end_objects;
